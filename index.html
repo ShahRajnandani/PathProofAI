@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Path Proof AI — From Skills to Earning</title>
+  <meta name="description" content="AI-guided skill-to-income platform in all 22 Indian regional languages with voice-first Talk & Go guidance." />
+  <meta name="theme-color" content="#0F2942" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark">PP</span>
+        <span>
+          Path Proof AI
+          <span class="brand-sub" data-i18n="brandSub">From Skills to Earning</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-nav="home" data-i18n="navHome">Home</button>
+        <button type="button" class="nav-link" data-nav="discover" data-i18n="navDiscover">Discover Skills</button>
+        <button type="button" class="nav-link" data-nav="pathways" data-i18n="navPathways">15 Pathways</button>
+        <button type="button" class="nav-link" data-nav="assess" data-i18n="navAssess">Skill Check</button>
+        <button type="button" class="nav-link" data-nav="help" data-i18n="navHelp">FAQ &amp; Safety</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="open-lang-btn" aria-label="Choose Indian Regional Language">
+          <span>🌐</span>
+          <span id="current-lang-label">English</span>
+          <span>▾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-panel active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-pill" data-i18n="heroPill">22 Indian Languages • Voice-First • Safe &amp; Free</div>
+            <h1 data-i18n="heroTitle">Your Skills Have Value. Turn Them Into Real Earning Pathways.</h1>
+            <p data-i18n="heroDesc">
+              Discover your formal and informal skills, complete a simple practical check, earn shareable skill badges, and explore realistic local, home-based, or online earning routes.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-nav="discover" data-i18n="ctaStartWizard">Find My Earning Path</button>
+              <button type="button" class="btn btn-outline" data-nav="pathways" data-i18n="viewAllPathways">Explore All 15 Pathways</button>
+            </div>
+          </div>
+
+          <div class="talk-card">
+            <div class="talk-card-head">
+              <h2 class="talk-card-title" data-i18n="talkCardTitle">Talk &amp; Go — Ask in Your Language</h2>
+              <span class="tag tag-teal" data-i18n="talkBadge">Voice + Tap</span>
+            </div>
+            <button type="button" class="mic-trigger-large" id="hero-mic-btn">
+              <span>🎙️</span>
+              <span data-i18n="talkBtnIdle">Tap &amp; Speak (e.g., "Tailoring work from home")</span>
+            </button>
+            <div class="listening-banner" id="hero-listening-status" aria-live="polite">
+              <span id="hero-listening-text">Listening... Speak now</span>
+              <span class="wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--slate-500); margin:10px 0 0;" data-i18n="talkHint">
+              Speak or tap a common question below. We answer in your language and take you straight there.
+            </p>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" data-quick-ask data-i18n="chip1">I only have 2–3 hours a day</button>
+              <button type="button" class="chip-btn" data-quick-ask data-i18n="chip2">Can I earn from cooking or mehendi?</button>
+              <button type="button" class="chip-btn" data-quick-ask data-i18n="chip3">How do I get a skill badge?</button>
+              <button type="button" class="chip-btn" data-quick-ask data-i18n="chip4">Is this free &amp; safe from scams?</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Pathways Preview -->
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" data-i18n="sectionPathwaysTitle">15 Mapped Skill-to-Income Pathways</h2>
+              <p class="section-subtitle" data-i18n="sectionPathwaysSub">Practical routes designed around your time, mobility, and local opportunities.</p>
+            </div>
+            <button type="button" class="btn btn-navy" data-nav="pathways" data-i18n="viewAllPathways">Explore All 15 Pathways</button>
+          </div>
+
+          <div id="home-pathways-preview" class="cards-grid"></div>
+
+          <div class="safety-banner" style="margin-top:28px;">
+            <span style="font-size:1.4rem;">🛡️</span>
+            <div>
+              <strong data-i18n="safetyTitle">Safety &amp; Transparency Promise</strong>
+              <p style="margin:4px 0 0; font-size:0.9rem;" data-i18n="safetyDesc">
+                Path Proof AI never charges registration fees and never guarantees income. Always verify buyers/employers and never pay advance fees for jobs or data-entry work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOVER SKILLS WIZARD VIEW -->
+    <section id="view-discover" class="view-panel section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="navDiscover">Discover Skills</h2>
+            <p class="section-subtitle" data-i18n="wizSub">Match your real-life skills, daily hours, and mobility to practical earning routes.</p>
+          </div>
+        </div>
+
+        <div class="wizard-box">
+          <div class="step-pills">
+            <span class="step-pill active" data-wstep="1" data-i18n="wizStep1">1. Your Skills</span>
+            <span class="step-pill" data-wstep="2" data-i18n="wizStep2">2. Time &amp; Mobility</span>
+            <span class="step-pill" data-wstep="3" data-i18n="wizStep3">3. Personalised Roadmap</span>
+          </div>
+          <div id="wizard-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 15 PATHWAYS VIEW -->
+    <section id="view-pathways" class="view-panel section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="sectionPathwaysTitle">15 Mapped Skill-to-Income Pathways</h2>
+            <p class="section-subtitle" data-i18n="sectionPathwaysSub">Compare earning routes, buyers, skill gaps, and safety checks before starting.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="pathway-search" class="input-field" data-i18n-placeholder="searchPlaceholder" placeholder="Search skills (e.g., tailoring, cooking, tutoring, data entry)..." />
+          <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; padding:0 8px; cursor:pointer;">
+            <input type="checkbox" id="filter-home-only" style="width:18px; height:18px;" />
+            <span data-i18n="homeBasedOnly">Home-Based Only</span>
+          </label>
+        </div>
+
+        <div id="all-pathways-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL SKILL CHECK & BADGES VIEW -->
+    <section id="view-assess" class="view-panel section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="assessTitle">Skill Check &amp; Proof Badges</h2>
+            <p class="section-subtitle" data-i18n="assessSub">Complete a simple practical task to demonstrate your ability and generate a shareable badge.</p>
+          </div>
+        </div>
+
+        <div class="wizard-box">
+          <form id="assess-form">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:16px;">
+              <div>
+                <label for="assess-name" style="display:block; font-weight:700; margin-bottom:6px;" data-i18n="assessNameLabel">Your Name</label>
+                <input id="assess-name" type="text" class="input-field" style="width:100%;" data-i18n-placeholder="assessNamePh" placeholder="e.g., Anjali / Rajnandani" required />
+              </div>
+              <div>
+                <label for="assess-skill-select" style="display:block; font-weight:700; margin-bottom:6px;" data-i18n="assessSkillLabel">Select Skill to Validate</label>
+                <select id="assess-skill-select" class="input-field" style="width:100%;"></select>
+              </div>
+            </div>
+
+            <div style="background:var(--teal-50); border:1px solid var(--teal-100); padding:14px 16px; border-radius:12px; margin-bottom:16px;">
+              <strong style="color:var(--teal-700);" data-i18n="assessTaskLabel">Practical Task:</strong>
+              <p id="assess-task-prompt" style="margin:6px 0 0; color:var(--navy-900); font-weight:600;"></p>
+            </div>
+
+            <label for="assess-answer" style="display:block; font-weight:700; margin-bottom:6px;" data-i18n="assessAnsLabel">Your Practical Response</label>
+            <textarea id="assess-answer" rows="4" class="input-field" style="width:100%; resize:vertical;" data-i18n-placeholder="assessAnsPh" placeholder="Describe your steps, pricing, hygiene, or method clearly..."></textarea>
+
+            <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary" data-i18n="assessSubmit">Evaluate &amp; Generate Skill Badge ✓</button>
+            </div>
+          </form>
+
+          <div id="badge-result-slot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ, SAFETY & OFFICIAL CHANNELS VIEW -->
+    <section id="view-help" class="view-panel section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="helpTitle">Common Questions, Safety &amp; Official Schemes</h2>
+            <p class="section-subtitle" data-i18n="helpSub">Tap any question to read or press 🔊 to listen in your selected language.</p>
+          </div>
+        </div>
+
+        <div id="faq-list"></div>
+
+        <h3 style="margin:34px 0 14px; color:var(--navy-900); font-size:1.3rem;" data-i18n="channelsTitle">Verified Government &amp; Ecosystem Channels</h3>
+        <div id="official-channels-grid" class="cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff; font-size:1.05rem;">Path Proof AI</strong>
+        <p style="margin-top:8px;" data-i18n="footerCredit">
+          Path Proof AI — AICW Fellowship Project (MSU Baroda, 2026). Supporting SDG 8, SDG 5, SDG 4 &amp; SDG 10.
+        </p>
+      </div>
+      <div>
+        <strong style="color:#fff;" data-i18n="footerLangTitle">22 Scheduled Languages + English</strong>
+        <p style="margin-top:8px;" data-i18n="footerLangDesc">Designed for low-bandwidth mobile devices, voice-first regional guidance, and safe informal-to-formal skill pathways.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn active" data-nav="home"><span>🏠</span><span data-i18n="mobHome">Home</span></button>
+    <button type="button" class="mobile-nav-btn" data-nav="discover"><span>✨</span><span data-i18n="mobDiscover">Discover</span></button>
+    <button type="button" class="mobile-nav-btn" data-nav="pathways"><span>🧭</span><span data-i18n="mobPathways">15 Paths</span></button>
+    <button type="button" class="mobile-nav-btn" data-nav="assess"><span>🏅</span><span data-i18n="mobAssess">Badge</span></button>
+    <button type="button" class="mobile-nav-btn" data-nav="help"><span>🛡️</span><span data-i18n="mobHelp">FAQ</span></button>
+  </nav>
+
+  <!-- Floating Talk & Go Button & Drawer -->
+  <button type="button" class="voice-fab" id="voice-fab" aria-label="Open Talk and Go Assistant">
+    <span>🎙️</span>
+    <span data-i18n="ctaTalkNow">Talk &amp; Ask</span>
+  </button>
+
+  <aside class="voice-drawer" id="voice-drawer" aria-label="Talk and Go Assistant">
+    <div class="voice-drawer-head">
+      <div>
+        <strong style="display:block;" data-i18n="drawerTitle">Talk &amp; Go Assistant</strong>
+        <small style="opacity:0.85;" data-i18n="drawerSub">Ask a question or say where to go</small>
+      </div>
+      <button type="button" id="close-voice-drawer" style="background:transparent; border:none; color:#fff; font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="voice-chat-log" id="voice-chat-log">
+      <div class="msg-bubble msg-bot" data-i18n="drawerWelcome">
+        Namaste! Tap 🎙️ and speak in your language (e.g., "Tailoring work from home" or "How do I get a badge?"), or type below.
+      </div>
+    </div>
+    <div class="listening-banner" id="drawer-listening-status" style="margin:0 12px 8px;" aria-live="polite">
+      <span id="drawer-listening-text">Listening... Speak now</span>
+      <span class="wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    </div>
+    <form class="voice-drawer-foot" id="drawer-send-form">
+      <button type="button" class="btn btn-sm btn-navy" id="drawer-mic-btn" title="Speak">🎙️</button>
+      <input type="text" id="drawer-text-input" class="input-field" style="min-height:38px; padding:6px 10px;" data-i18n-placeholder="drawerPh" placeholder="Ask in any language..." />
+      <button type="submit" class="btn btn-sm btn-primary" data-i18n="drawerSend">Send</button>
+    </form>
+  </aside>
+
+  <!-- Language Picker Modal (All 22 Scheduled Languages + English) -->
+  <div class="modal-backdrop" id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 id="lang-modal-title" style="margin:0; color:var(--navy-900);" data-i18n="langModalTitle">Choose Your Language (22 Indian Languages + English)</h2>
+          <p style="margin:4px 0 0; font-size:0.88rem; color:var(--slate-500);" data-i18n="langModalSub">Tap a language to switch, or press 🔊 to hear a greeting in that language.</p>
+        </div>
+        <button type="button" id="close-lang-btn" class="btn btn-sm btn-outline">✕</button>
+      </div>
+      <div id="lang-grid" class="lang-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Path Proof AI — From Skills to Earning",
+  "short_name": "Path Proof AI",
+  "description": "AI-guided skill-to-income platform in all 22 Indian regional languages with voice-first Talk & Go guidance.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F2942",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F2942'/%3E%3Cpath d='M28 52 L44 68 L74 34' stroke='%230D9488' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='74' cy='34' r='6' fill='%23F59E0B'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
+
